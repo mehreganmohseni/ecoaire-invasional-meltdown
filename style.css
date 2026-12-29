@@ -382,6 +382,8 @@ main:focus, .section:focus { outline: none; }
 .panel-meta dd { margin: 0; }
 .panel-quote { margin: 0 0 1rem; padding: .9rem 1.1rem; background: var(--alt); border-left: 4px solid var(--ink); border-radius: 0 6px 6px 0; }
 .panel-quote p { font-family: var(--serif); margin: 0; font-size: 1.02rem; }
+.hl { background: #ffe27a; color: var(--ink); padding: 0 .15em; border-radius: 3px; box-shadow: 0 0 0 1px #b38600; font-weight: 700; }
+.panel-hl-note { font-size: .85rem; color: var(--muted); }
 .panel-table-note { font-size: .9rem; color: var(--muted); }
 .panel-table { border-collapse: collapse; width: 100%; margin-bottom: 1rem; font-size: .92rem; }
 .panel-table caption { text-align: left; font-weight: 700; margin-bottom: .35rem; }

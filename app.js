@@ -126,7 +126,8 @@
 
   /* ---------- source buttons ---------- */
 
-  function srcButton(id, withStudy) {
+  // opts.value: a result number; the source panel highlights it in the quote.
+  function srcButton(id, withStudy, opts) {
     var hit = PASSAGES[id];
     if (!hit) {
       return el('span', { class: 'src-missing', text: '[source ' + id + ' not found]' });
@@ -138,6 +139,7 @@
       type: 'button',
       class: 'src-btn',
       'data-src': id,
+      'data-value': opts && opts.value !== undefined ? String(opts.value) : null,
       'aria-label': aria,
       'aria-haspopup': 'dialog',
       title: hit.study.short + ', ' + p.section
@@ -145,10 +147,10 @@
     return b;
   }
 
-  function srcButtons(ids, withStudy) {
+  function srcButtons(ids, withStudy, opts) {
     var list = Array.isArray(ids) ? ids : [ids];
     var span = el('span', { class: 'src-group' });
-    list.forEach(function (id) { span.appendChild(srcButton(id, withStudy)); });
+    list.forEach(function (id) { span.appendChild(srcButton(id, withStudy, opts)); });
     return span;
   }
 
@@ -157,6 +159,51 @@
   }
 
   /* ---------- source panel ---------- */
+
+  /* ---------- number highlight in quotes ---------- */
+
+  // A number token: an optional sign (+, minus sign U+2212 or hyphen) and digits.
+  // Tokens glued to other digits or a decimal point are skipped (checked by hand,
+  // without regex lookbehind, so older browsers can parse this file).
+  var NUMBER_RE = /([+\u2212-]?)(\d+(?:\.\d+)?)/g;
+
+  // Returns [start, end] of the single token in text whose value equals target,
+  // or null if there is no match or more than one.
+  function findNumber(text, target) {
+    var t = Number(target);
+    if (target === null || target === '' || !isFinite(t)) return null;
+    var hits = [];
+    var m;
+    NUMBER_RE.lastIndex = 0;
+    while ((m = NUMBER_RE.exec(text)) !== null) {
+      var before = m.index > 0 ? text.charAt(m.index - 1) : '';
+      var end = m.index + m[0].length;
+      var after = text.slice(end, end + 2);
+      if (/[\d.,]/.test(before)) continue;                 // part of a larger number
+      if (/^\d/.test(after) || /^[.,]\d/.test(after)) continue;
+      var sign = m[1];
+      // A hyphen right after a letter is a word hyphen, not a sign.
+      var wordHyphen = sign === '-' && /[A-Za-z]/.test(before);
+      var neg = (sign === '\u2212' || sign === '-') && !wordHyphen;
+      var v = Number(m[2]) * (neg ? -1 : 1);
+      if (Math.abs(v - t) < 1e-9) {
+        hits.push([wordHyphen ? m.index + 1 : m.index, end]);
+      }
+    }
+    return hits.length === 1 ? hits[0] : null;
+  }
+
+  function quoteParagraph(text, value) {
+    var para = el('p');
+    var span = value !== undefined && value !== null ? findNumber(text, value) : null;
+    if (!span) { para.textContent = text; return { node: para, marked: false }; }
+    append(para,
+      text.slice(0, span[0]),
+      el('mark', { class: 'hl' }, text.slice(span[0], span[1])),
+      text.slice(span[1])
+    );
+    return { node: para, marked: true };
+  }
 
   function openSource(id, trigger) {
     var hit = PASSAGES[id];
@@ -181,7 +228,14 @@
     append(box, meta);
 
     if (p.quote) {
-      append(box, el('blockquote', { class: 'panel-quote' }, el('p', { text: p.quote })));
+      var value = trigger && trigger.getAttribute ? trigger.getAttribute('data-value') : null;
+      var q = quoteParagraph(p.quote, value);
+      if (q.marked) {
+        append(box, el('p', { class: 'panel-hl-note' },
+          el('mark', { class: 'hl', 'aria-hidden': 'true', text: 'Highlighted' }),
+          ' the value you opened this passage from.'));
+      }
+      append(box, el('blockquote', { class: 'panel-quote' }, q.node));
     } else if (p.table) {
       var tbody = el('tbody');
       Object.keys(p.table).forEach(function (effect) {
@@ -388,7 +442,7 @@
       results.appendChild(el('li', null,
         lab[0], ', ', lab[1], ': ',
         el('strong', { text: resultValueText(r) }), ' ',
-        srcButtons(r.source)
+        srcButtons(r.source, false, { value: r.value })
       ));
     });
 
@@ -632,7 +686,7 @@
         ),
         el('span', { class: 'track' + (pct ? '' : ' track-d'), 'aria-hidden': 'true' }, bar),
         value,
-        el('span', { class: 'chart-src' }, srcButtons(r.source)),
+        el('span', { class: 'chart-src' }, srcButtons(r.source, false, { value: r.value })),
         notes.map(function (n) {
           return el('span', { class: 'chart-note' }, n.text, ' ', srcButtons(n.source));
         })
@@ -896,6 +950,9 @@
       })
       .catch(showError);
   }
+
+  // Read-only hook for automated checks.
+  window.EcoAIRE = Object.freeze({ findNumber: findNumber });
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
