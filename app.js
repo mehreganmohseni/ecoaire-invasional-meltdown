@@ -481,8 +481,6 @@
 
   /* ---------- who-affects-whom diagrams ---------- */
 
-  function nodeName(n) { return n.label || n.latin; }
-
   // Plain-text name with origin, used in the text alternative.
   function nodeText(n) {
     var name = n.label ? n.label + (n.latin ? ' (' + n.latin + ')' : '') : n.latin;
@@ -941,7 +939,9 @@
       el('p', { class: 'small data-note' },
         'All content on this page is loaded from ',
         el('a', { href: 'data/studies.json' }, 'data/studies.json'),
-        ' (taken from the papers) and ',
+        ' (taken from the papers), ',
+        el('a', { href: 'data/diagrams.json' }, 'data/diagrams.json'),
+        ' (relations taken from the papers) and ',
         el('a', { href: 'data/interpretation.json' }, 'data/interpretation.json'),
         ' (my interpretation).'
       )
