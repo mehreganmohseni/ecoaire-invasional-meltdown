@@ -32,7 +32,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h, 3rem) + .75rem); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
@@ -74,16 +74,24 @@ p { margin: 0 0 .75rem; }
 
 /* ---------- header and nav ---------- */
 
-.site-header { border-bottom: 1px solid var(--line); padding: 1.75rem 0 1rem; background: var(--bg); }
-.site-header h1 { font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem); max-width: 40rem; }
-.nav-list { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.site-header { padding: 1.75rem 0 1rem; background: var(--bg); }
+.site-header h1 { font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem); max-width: 40rem; margin: 0; }
+
+/* sticky section menu */
+.section-nav {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(255, 255, 255, .97); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgba(20, 28, 38, .06);
+}
+.nav-list { list-style: none; margin: 0; padding: .45rem 0; display: flex; flex-wrap: wrap; gap: .35rem; }
 .nav-list a {
-  display: inline-block; padding: .35rem .7rem; border: 1px solid var(--line); border-radius: 999px;
-  text-decoration: none; font-size: .9rem; color: var(--ink);
+  display: inline-block; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 999px;
+  text-decoration: none; font-size: .88rem; color: var(--ink); white-space: nowrap;
 }
 .nav-list a:hover { background: var(--alt); }
+.nav-list a[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
 
-main:focus { outline: none; }
+main:focus, .section:focus { outline: none; }
 
 .section { padding: 2.75rem 0; }
 .section-alt { background: var(--alt); }
@@ -391,6 +399,14 @@ main:focus { outline: none; }
 
 @media (max-width: 760px) {
   .wrap { padding: 0 1rem; }
+  .site-header { padding: 1.1rem 0 .75rem; }
+  .section-nav .wrap { padding: 0; }
+  .nav-list {
+    flex-wrap: nowrap; overflow-x: auto; padding: .4rem 1rem; gap: .3rem;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .nav-list::-webkit-scrollbar { display: none; }
+  .nav-list a { font-size: .82rem; padding: .25rem .6rem; }
   .section { padding: 2rem 0; }
 
   .tabs { grid-template-columns: 1fr; gap: .4rem; }

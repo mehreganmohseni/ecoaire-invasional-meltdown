@@ -782,6 +782,68 @@
     );
   }
 
+  /* ---------- sticky section menu ---------- */
+
+  function setupNav() {
+    var nav = $('section-nav');
+    if (!nav) return;
+    var list = nav.querySelector('.nav-list');
+    var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+    var sections = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    var current = null;
+
+    function navHeight() { return nav.getBoundingClientRect().height; }
+
+    // Keep the scroll offset equal to the menu height, so headings are never covered.
+    function setOffset() {
+      document.documentElement.style.setProperty('--nav-h', Math.ceil(navHeight()) + 'px');
+    }
+
+    function mark() {
+      var line = navHeight() + 24;
+      var idx = 0;
+      sections.forEach(function (s, i) {
+        if (s && !s.hidden && s.getBoundingClientRect().top <= line) idx = i;
+      });
+      // At the very bottom of the page, the last section is the current one.
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) idx = sections.length - 1;
+      if (idx === current) return;
+      current = idx;
+      links.forEach(function (a, i) {
+        if (i === idx) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      // On phones the menu is one scrollable row: keep the current link in view
+      // without moving the page.
+      var a = links[idx];
+      if (list.scrollWidth > list.clientWidth) {
+        var left = a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2;
+        list.scrollLeft = Math.max(0, left);
+      }
+    }
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () { ticking = false; mark(); });
+    }, { passive: true });
+    window.addEventListener('resize', function () { setOffset(); mark(); });
+
+    // Move keyboard focus to the target section, so Tab continues from there.
+    links.forEach(function (a) {
+      a.addEventListener('click', function () {
+        var target = document.getElementById(a.getAttribute('href').slice(1));
+        if (!target) return;
+        target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+    });
+
+    setOffset();
+    mark();
+  }
+
   /* ---------- boot ---------- */
 
   function getJSON(path) {
@@ -826,6 +888,7 @@
         renderMessage();
         $('load-status').remove();
         document.querySelectorAll('main > .section').forEach(function (s) { s.hidden = false; });
+        setupNav();
         if (location.hash) {
           var target = document.getElementById(location.hash.slice(1));
           if (target) target.scrollIntoView();
