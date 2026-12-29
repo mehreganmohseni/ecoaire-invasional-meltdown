@@ -730,6 +730,8 @@
       el('p', { text: I.note })
     ));
 
+    if (I.claims && I.claims.length) append(body, claimsTable());
+
     var legend = el('dl', { class: 'type-legend' });
     types.forEach(function (t) {
       legend.appendChild(el('div', { class: 'type-item type-' + t },
@@ -783,6 +785,58 @@
 
     append(body, filter, status, list);
     apply('all');
+  }
+
+  var STATUS_MARK = { 'tested': '\u2713', 'not-tested': '\u2715', 'not-the-main-question': '\u2013' };
+
+  function statusKey(status) { return String(status).toLowerCase().replace(/[^a-z]+/g, '-'); }
+
+  // 3 x 3 table: claims (rows) by studies (columns). Each cell is a disclosure
+  // that shows the status in words and opens to the text and source buttons.
+  function claimsTable() {
+    var table = el('table', { class: 'claims-table' },
+      el('caption', { class: 'sr-only', text: 'Which study tested which claim? Open a cell to see the reason and its sources.' })
+    );
+    var head = el('tr', null, el('th', { scope: 'col', class: 'claim-col', text: 'Claim' }));
+    S.studies.forEach(function (st) {
+      head.appendChild(el('th', { scope: 'col', class: 'study-' + st.id, text: st.short }));
+    });
+    table.appendChild(el('thead', null, head));
+
+    var tbody = el('tbody');
+    I.claims.forEach(function (c) {
+      var tr = el('tr', null, el('th', { scope: 'row', class: 'claim-head' },
+        el('span', { class: 'card-id', text: c.id }), ' ', c.claim));
+      S.studies.forEach(function (st) {
+        var cell = c.studies[st.id];
+        var td = el('td', { class: 'study-' + st.id });
+        if (cell) {
+          var key = statusKey(cell.status);
+          td.appendChild(el('details', { class: 'claim-cell status-' + key },
+            el('summary', null,
+              el('span', { class: 'cell-study', 'aria-hidden': 'true', text: st.short }),
+              el('span', { class: 'status-pill' },
+                el('span', { class: 'status-mark', 'aria-hidden': 'true', text: STATUS_MARK[key] || '' }),
+                cell.status),
+              el('span', { class: 'sr-only', text: ': ' + st.short + ', ' + c.claim })
+            ),
+            el('div', { class: 'claim-body' },
+              el('p', { text: cell.text }),
+              srcButtons(cell.sources)
+            )
+          ));
+        }
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+
+    return el('div', { class: 'claims' },
+      el('h3', { id: 'claims-title', text: 'Which study tested which claim?' }),
+      el('p', { class: 'small', text: 'Open a cell to see the reason and the passages behind it.' }),
+      el('div', { class: 'claims-wrap' }, table)
+    );
   }
 
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }

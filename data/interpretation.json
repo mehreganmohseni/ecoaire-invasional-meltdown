@@ -124,5 +124,19 @@
       "W8",
       "W9"
     ]
-  }
+  },
+  "claims": [
+    {"id": "C1", "claim": "One invader benefits another", "studies": {
+      "kobak-2014": {"status": "Tested", "text": "Living zebra mussels were tested as shelter for amphipods, including the invasive D. villosus.", "sources": ["K2", "K9"]},
+      "beggel-2016": {"status": "Not tested", "text": "The experiment measured predation on amphipods, not a benefit for either invader.", "sources": ["B2", "B8"]},
+      "wundrow-2012": {"status": "Tested", "text": "The effect of each group of invasive plants on the other was measured.", "sources": ["W6", "W7"]}}},
+    {"id": "C2", "claim": "Invaders benefit each other", "studies": {
+      "kobak-2014": {"status": "Not tested", "text": "Only the amphipods consumed were analysed, not effects on the mussels.", "sources": ["K8"]},
+      "beggel-2016": {"status": "Not tested", "text": "The experiment did not measure whether the fish and the invasive amphipod benefit each other.", "sources": ["B2", "B8"]},
+      "wundrow-2012": {"status": "Tested", "text": "Effects were measured in both directions. Mutual, strong facilitation was not found.", "sources": ["W6", "W7", "W8"]}}},
+    {"id": "C3", "claim": "Invaders together harm a native species", "studies": {
+      "kobak-2014": {"status": "Not tested", "text": "The native amphipod was included for comparison, not to measure combined harm.", "sources": ["K2"]},
+      "beggel-2016": {"status": "Tested", "text": "Predation on the native amphipod was compared with and without the invasive amphipod.", "sources": ["B2", "B8"]},
+      "wundrow-2012": {"status": "Not the main question", "text": "The definition refers to native communities, but the main results concern the invasive plants.", "sources": ["W1", "W6", "W7"]}}}
+  ]
 }

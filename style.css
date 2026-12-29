@@ -344,6 +344,34 @@ main:focus, .section:focus { outline: none; }
 .card-body dd { margin: .1rem 0 0; }
 .card-sources { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
 
+/* claims table */
+.claims { margin: 1.25rem 0 1.75rem; }
+.claims h3 { color: var(--interp-ink); font-size: 1.25rem; }
+.claims-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; background: #fffdf6; border: 2px dashed var(--interp-line); border-radius: var(--radius); }
+.claims-table th, .claims-table td { padding: .6rem .7rem; vertical-align: top; text-align: left; border-top: 1px solid #ecd9a8; }
+.claims-table thead th { border-top: none; font-size: .9rem; color: var(--c, var(--interp-ink)); }
+.claim-col { width: 14rem; }
+.claim-head { font-weight: 700; }
+.claim-head .card-id { margin-right: .25rem; }
+
+.claim-cell summary {
+  list-style: none; cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem;
+  border-radius: 6px; padding: .1rem;
+}
+.claim-cell summary::-webkit-details-marker { display: none; }
+.claim-cell summary::after { content: "Show"; font-size: .75rem; color: var(--muted); text-decoration: underline; }
+.claim-cell[open] summary::after { content: "Hide"; }
+.status-pill {
+  display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 700;
+  padding: .2rem .6rem; border-radius: 999px; border: 2px solid;
+}
+.status-mark { font-size: .9rem; line-height: 1; }
+.status-tested .status-pill { background: #e4f1e1; border-color: #2f5f2a; color: #1f4a1b; }
+.status-not-tested .status-pill { background: #f1f2f4; border-color: #5b6573; color: #333c47; border-style: dashed; }
+.status-not-the-main-question .status-pill { background: #fff; border-color: #8a5a00; color: #5c3a00; border-style: dotted; }
+.claim-body { margin-top: .5rem; font-size: .92rem; }
+.claim-body p { margin-bottom: .35rem; }
+
 /* ---------- 6. message and references ---------- */
 
 .message-card { background: var(--interp-bg); max-width: 52rem; padding: 1.25rem 1.5rem; }
@@ -430,6 +458,15 @@ main:focus, .section:focus { outline: none; }
   .row-head { background: transparent; padding: .3rem 0 .2rem; font-size: 1rem; }
   .compare-table td { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 6px; margin-bottom: .4rem; }
   .cell-study { display: block; font-size: .8rem; font-weight: 700; color: var(--c); margin-bottom: .2rem; }
+
+  /* stack the claims table: one block per claim, one row per study */
+  .claims-table, .claims-table tbody, .claims-table tr, .claims-table th, .claims-table td { display: block; width: 100%; }
+  .claims-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .claims-table { border: none; background: transparent; }
+  .claims-table tr { background: #fffdf6; border: 2px dashed var(--interp-line); border-radius: var(--radius); margin-bottom: .75rem; overflow: hidden; }
+  .claims-table th, .claims-table td { border-top: 1px solid #ecd9a8; }
+  .claims-table .claim-head { border-top: none; background: #fdeec8; }
+  .claim-cell .cell-study { width: 100%; margin-bottom: 0; }
 
 
   .source-panel { inset: auto 0 0 0; width: 100%; height: auto; max-height: 88vh; border-radius: 14px 14px 0 0; box-shadow: 0 -8px 30px rgba(0, 0, 0, .2); }
