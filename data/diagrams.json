@@ -1,0 +1,40 @@
+{
+  "note": "Each arrow is one relation reported in the paper. The page buttons open the passages behind it. Native and non-native are marked in words.",
+  "diagrams": {
+    "kobak-2014": {
+      "nodes": {
+        "mussel": { "label": "Zebra mussel", "latin": "Dreissena polymorpha", "origin": "non-native", "kind": "mussel" },
+        "fish": { "label": "Invasive fish", "detail": "racer goby, Amur sleeper", "origin": "non-native", "kind": "fish" },
+        "dv": { "latin": "D. villosus", "origin": "non-native", "kind": "amphipod" },
+        "pr": { "latin": "P. robustoides", "origin": "non-native", "kind": "amphipod" },
+        "gf": { "latin": "G. fossarum", "origin": "native", "kind": "amphipod" }
+      },
+      "relations": [
+        { "from": ["mussel"], "label": "shelters", "to": ["dv"], "sources": ["K9"] },
+        { "from": ["fish"], "label": "eat", "to": ["dv", "pr", "gf"], "sources": ["K9"] }
+      ]
+    },
+    "beggel-2016": {
+      "nodes": {
+        "goby": { "label": "Round goby", "latin": "Neogobius melanostomus", "origin": "non-native", "kind": "fish" },
+        "gp": { "latin": "G. pulex", "origin": "native", "kind": "amphipod" },
+        "dv": { "latin": "D. villosus", "origin": "non-native", "kind": "amphipod" }
+      },
+      "relations": [
+        { "from": ["goby"], "label": "eats", "to": ["gp", "dv"], "sources": ["B8", "B9"] },
+        { "from": ["dv"], "label": "increases predation on", "condition": "with substratum present", "to": ["gp"], "sources": ["B8"] }
+      ]
+    },
+    "wundrow-2012": {
+      "nodes": {
+        "aw": { "label": "Alligatorweed", "latin": "Alternanthera philoxeroides", "origin": "non-native", "kind": "plant" },
+        "wh": { "label": "Water hyacinth", "latin": "Eichhornia crassipes", "origin": "non-native", "kind": "plant" },
+        "wl": { "label": "Water lettuce", "latin": "Pistia stratiotes", "origin": "non-native", "kind": "plant" }
+      },
+      "relations": [
+        { "from": ["aw"], "label": "lowers establishment, increases patch growth", "to": ["wh"], "sources": ["W6"] },
+        { "from": ["wh", "wl"], "label": "lower patch growth", "to": ["aw"], "sources": ["W7"] }
+      ]
+    }
+  }
+}

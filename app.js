@@ -1,5 +1,6 @@
 /* EcoAIRE screening task: invasional meltdown in three freshwater studies.
-   All content is loaded from data/studies.json and data/interpretation.json.
+   All content is loaded from data/studies.json, data/interpretation.json
+   and data/diagrams.json.
    Text from the data is inserted with textContent only. */
 (function () {
   'use strict';
@@ -48,6 +49,7 @@
 
   var S = null;          // studies.json
   var I = null;          // interpretation.json
+  var D = null;          // diagrams.json
   var PASSAGES = {};     // passage id -> { study, passage }
   var STUDY = {};        // study id -> study
   var lastTrigger = null;
@@ -427,6 +429,9 @@
       el('p', { class: 'paper-journal', text: st.journal + ' ' + st.volume + ': ' + st.pages })
     ));
 
+    var diagram = diagramFor(st);
+    if (diagram) append(panel, diagram);
+
     var species = el('ul', { class: 'species' });
     st.species.forEach(function (sp) {
       species.appendChild(el('li', { class: 'species-item origin-' + sp.origin.replace(/[^a-z]/gi, '') },
@@ -472,6 +477,59 @@
     );
     append(panel, grid);
     return panel;
+  }
+
+  /* ---------- who-affects-whom diagrams ---------- */
+
+  function nodeName(n) { return n.label || n.latin; }
+
+  // Plain-text name with origin, used in the text alternative.
+  function nodeText(n) {
+    var name = n.label ? n.label + (n.latin ? ' (' + n.latin + ')' : '') : n.latin;
+    if (n.detail) name += ' (' + n.detail + ')';
+    return name + ', ' + n.origin;
+  }
+
+  function joinAnd(list) {
+    if (list.length < 2) return list.join('');
+    return list.slice(0, -1).join('; ') + ' and ' + list[list.length - 1];
+  }
+
+  function nodeBox(n) {
+    return el('span', { class: 'dg-node kind-' + n.kind + ' origin-' + n.origin.replace(/[^a-z]/gi, '') },
+      n.label ? el('span', { class: 'dg-name', text: n.label }) : el('i', { class: 'dg-name', text: n.latin }),
+      n.label && n.latin ? el('i', { class: 'dg-latin', text: n.latin }) : null,
+      n.detail ? el('span', { class: 'dg-latin', text: n.detail }) : null,
+      el('span', { class: 'dg-origin', text: n.origin })
+    );
+  }
+
+  function diagramFor(st) {
+    var d = D && D.diagrams ? D.diagrams[st.id] : null;
+    if (!d) return null;
+    var list = el('ol', { class: 'dg-relations' });
+    d.relations.forEach(function (r) {
+      var from = r.from.map(function (id) { return d.nodes[id]; });
+      var to = r.to.map(function (id) { return d.nodes[id]; });
+      var sentence = joinAnd(from.map(nodeText)) + ': ' + r.label + ': ' + joinAnd(to.map(nodeText)) +
+        (r.condition ? ' (' + r.condition + ')' : '') + '.';
+      list.appendChild(el('li', { class: 'dg-rel' },
+        el('span', { class: 'sr-only', text: sentence }),
+        el('span', { class: 'dg-side dg-from', 'aria-hidden': 'true' }, from.map(nodeBox)),
+        el('span', { class: 'dg-arrow', 'aria-hidden': 'true' },
+          el('span', { class: 'dg-label', text: r.label }),
+          el('span', { class: 'dg-line' }),
+          r.condition ? el('span', { class: 'dg-cond', text: r.condition }) : null
+        ),
+        el('span', { class: 'dg-side dg-to', 'aria-hidden': 'true' }, to.map(nodeBox)),
+        el('span', { class: 'dg-src' }, srcButtons(r.sources))
+      ));
+    });
+    return el('figure', { class: 'diagram', 'aria-label': 'Who affects whom in ' + st.short },
+      el('h4', { text: 'Who affects whom' }),
+      list,
+      el('figcaption', { class: 'small', text: D.note })
+    );
   }
 
   function codingBlock(st) {
@@ -983,10 +1041,11 @@
 
   function boot() {
     setupPanel();
-    Promise.all([getJSON('data/studies.json'), getJSON('data/interpretation.json')])
+    Promise.all([getJSON('data/studies.json'), getJSON('data/interpretation.json'), getJSON('data/diagrams.json')])
       .then(function (data) {
         S = data[0];
         I = data[1];
+        D = data[2];
         indexPassages();
         renderIntro();
         renderReadings();
