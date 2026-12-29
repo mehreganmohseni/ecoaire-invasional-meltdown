@@ -1,0 +1,1015 @@
+{
+  "hypothesis": {
+    "name": "Invasional meltdown hypothesis",
+    "code": "IM",
+    "definition": "The presence of non-native species in an ecosystem facilitates invasion by additional species, increasing their likelihood of survival or ecological impact.",
+    "source": {
+      "name": "Hi Knowledge, Invasion Biology Hypothesis Network",
+      "url": "https://v2020.hi-knowledge.org/invasion-biology/",
+      "spreadsheet": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Invasional_meltdown.xlsx"
+    }
+  },
+  "framework": {
+    "H": "Hypothesis",
+    "O": "Operationalization",
+    "C": "Context",
+    "E": "Evidence"
+  },
+  "studies": [
+    {
+      "id": "kobak-2014",
+      "short": "Kobak et al. 2014",
+      "authors": [
+        "Kobak J",
+        "Jermacz Ł",
+        "Płąchocki D"
+      ],
+      "year": 2014,
+      "title": "Effectiveness of zebra mussels to act as shelters from fish predators differs between native and invasive amphipod prey",
+      "journal": "Aquatic Ecology",
+      "volume": "48",
+      "pages": "397-408",
+      "doi": "10.1007/s10452-014-9492-1",
+      "url": "https://doi.org/10.1007/s10452-014-9492-1",
+      "species": [
+        {
+          "name": "Dreissena polymorpha",
+          "common": "zebra mussel",
+          "origin": "non-native",
+          "role": "habitat"
+        },
+        {
+          "name": "Dikerogammarus villosus",
+          "origin": "non-native",
+          "role": "prey"
+        },
+        {
+          "name": "Pontogammarus robustoides",
+          "origin": "non-native",
+          "role": "prey"
+        },
+        {
+          "name": "Gammarus fossarum",
+          "origin": "native",
+          "role": "prey"
+        },
+        {
+          "name": "Babka gymnotrachelus",
+          "common": "racer goby",
+          "origin": "non-native",
+          "role": "predator"
+        },
+        {
+          "name": "Perccottus glenii",
+          "common": "Amur sleeper",
+          "origin": "non-native",
+          "role": "predator"
+        }
+      ],
+      "H": {
+        "definition": {
+          "text": "Positive interactions among invasive species, particularly those from the same region, outnumber and outweigh negative ones and contribute to their invasion success.",
+          "sources": [
+            "K1"
+          ]
+        },
+        "tested": {
+          "text": "Zebra mussel habitats give gammarids a more efficient anti-predator shelter than plants or stones, and D. villosus uses them more efficiently than the other species.",
+          "sources": [
+            "K2"
+          ]
+        }
+      },
+      "O": {
+        "predictors": [
+          {
+            "text": "Substratum: living zebra mussels, empty shells, stones, macrophytes, sand",
+            "sources": [
+              "K5"
+            ]
+          },
+          {
+            "text": "Gammarid species: D. villosus, P. robustoides, G. fossarum",
+            "sources": [
+              "K3",
+              "K7"
+            ]
+          },
+          {
+            "text": "Fish species: racer goby, Amur sleeper",
+            "sources": [
+              "K4",
+              "K7"
+            ]
+          }
+        ],
+        "response": {
+          "text": "Number of gammarids consumed, out of ten, counted 24 h after the fish gained access",
+          "sources": [
+            "K6",
+            "K8"
+          ]
+        },
+        "design": {
+          "text": "Ten individuals of each fish species; each fish was exposed to all 15 gammarid x substratum combinations in random order",
+          "sources": [
+            "K7"
+          ]
+        }
+      },
+      "C": {
+        "setting": {
+          "text": "Laboratory tanks, one fish per tank",
+          "sources": [
+            "K6"
+          ]
+        },
+        "organisms": {
+          "text": "Two invasive Ponto-Caspian gammarids and one native European gammarid; two invasive fish species",
+          "sources": [
+            "K3",
+            "K4"
+          ]
+        },
+        "duration": {
+          "text": "24 h per trial",
+          "sources": [
+            "K6"
+          ]
+        }
+      },
+      "E": {
+        "results": [
+          {
+            "measure": "Consumed",
+            "species": "Dikerogammarus villosus",
+            "condition": "all substrata",
+            "value": 57,
+            "unit": "%",
+            "source": "K9"
+          },
+          {
+            "measure": "Consumed",
+            "species": "Pontogammarus robustoides",
+            "condition": "all substrata",
+            "value": 82,
+            "unit": "%",
+            "source": "K9"
+          },
+          {
+            "measure": "Consumed",
+            "species": "Gammarus fossarum",
+            "condition": "all substrata",
+            "value": 98,
+            "unit": "%",
+            "source": "K9"
+          },
+          {
+            "measure": "Consumed",
+            "species": "Dikerogammarus villosus",
+            "condition": "living zebra mussels",
+            "value": 37,
+            "unit": "%",
+            "source": "K9"
+          },
+          {
+            "measure": "Consumed",
+            "species": "Dikerogammarus villosus",
+            "condition": "sand",
+            "value": 77,
+            "unit": "%",
+            "source": "K9"
+          }
+        ],
+        "findings": [
+          {
+            "text": "The effect of substratum depended on gammarid species.",
+            "sources": [
+              "K9",
+              "KT1"
+            ]
+          },
+          {
+            "text": "No significant differences among substrata were found for P. robustoides and G. fossarum.",
+            "sources": [
+              "K9"
+            ]
+          },
+          {
+            "text": "Empty shells did not increase survival of D. villosus compared with stones and plants.",
+            "sources": [
+              "K10"
+            ]
+          }
+        ],
+        "authors_conclusion": {
+          "quote": "This suggests that zebra mussels can affect positively other alien species, particularly those originating from their native Ponto-Caspian region, and contribute to their invasion success, which would support the invasional meltdown hypothesis (Ricciardi 2001).",
+          "source": "K11"
+        }
+      },
+      "hi_knowledge_coding": {
+        "sheet_row": 154,
+        "coded_evidence": "Supported",
+        "type_of_interaction": "A - B",
+        "effect_description": "non-native species act as shelter and therefore increse survival of another nonnative as predation is diminished",
+        "ecological_level": "Individual",
+        "outcome_of_interaction": "Survival, Growth and or Reproduction",
+        "habitat": "Freshwater",
+        "evidence_type": "QuantitativeS",
+        "study_design": "Experimental",
+        "realism": "Lab"
+      },
+      "passages": [
+        {
+          "id": "K1",
+          "part": "H",
+          "pages": [
+            398
+          ],
+          "section": "Introduction",
+          "quote": "In particular, other alien organisms originating from the Ponto-Caspian region may benefit from the presence of zebra mussels in newly invaded areas (Ricciardi 2001; Gonzalez and Burkart 2004) and increase their invasive potential in accordance with the invasional meltdown hypothesis (Simberloff and Von Holle 1999). This hypothesis states that the number and overall strength of positive interactions among invasive species, particularly those originating from the same region, are greater than those of negative associations among them, which contributes to their invasion success. In other words, the higher the number of invasives in a given area, the greater the probability of success of future invasions. However, existing evidence shows that native species can also benefit from zebra mussel habitats (Stewart et al. 1999; Kestrup and Ricciardi 2009; DeVanna et al. 2011), leaving the question on the role of this bivalve in the invasional meltdown phenomenon open.",
+          "pdf_pages": [
+            2
+          ]
+        },
+        {
+          "id": "K2",
+          "part": "H",
+          "pages": [
+            399
+          ],
+          "section": "Introduction, last paragraph",
+          "quote": "In the present study, we aimed at testing the hypothesis that zebra mussel habitats would provide gammarids with a more efficient anti-predator shelter than other substrata available in the field, such as plants or stones (hypothesis 1). In particular, we intended to check whether living mussels would provide a better anti-predator protection compared to empty bivalve shells, as only the former create complex structures consisting of individuals byssaly connected with one another and with the bottom. Such structures may be more difficult to penetrate by a predator than other substrata. We also hypothesized that the species known for its associations with dreissenids (D. villosus) would utilize mussel habitats more efficiently than the others, especially native organisms, not co-evolving with Dreissena spp. for a long time. Moreover, we assumed that some gammarids would be more resistant to predation irrespective of shelter quality (hypothesis 2). Finally, we expected that a predator originating from the Ponto-Caspian region would be more efficient at foraging on Ponto-Caspian gammarids, particularly in zebra mussel habitats (hypothesis 3), as some specific adaptations could have evolved in the species co-existing with these bivalves.",
+          "pdf_pages": [
+            3
+          ]
+        },
+        {
+          "id": "K3",
+          "part": "C",
+          "pages": [
+            399
+          ],
+          "section": "Materials and methods, Organisms",
+          "quote": "We chose two invasive Ponto-Caspian gammarids: Dikerogammarus villosus and Pontogammarus robustoides (G. O. Sars, 1894), which have recently expanded their range in Europe (Jażdżewski et al. 2002; Konopacka 2004), as well as a native European species, Gammarus fossarum (Jażdżewski 1975). Among them, D. villosus has often been observed in great numbers in mussel habitats (Devin et al. 2003), P. robustoides has not shown any preferences for dreissenids, selecting other types of substrata (Kobak and Żytkowicz 2007), whereas G. fossarum usually does not co-occur with dreissenids, though it did exhibit a weak affinity for empty mussel shells in a laboratory experiment (Kobak and Żytkowicz 2007).",
+          "pdf_pages": [
+            3
+          ]
+        },
+        {
+          "id": "K4",
+          "part": "C",
+          "pages": [
+            400
+          ],
+          "section": "Materials and methods, Organisms",
+          "quote": "We used two species of invasive fish, occurring in Europe since the 20th century: the racer goby Babka gymnotrachelus (Kessler, 1857), of Ponto-Caspian origin (thus sympatric to dreissenids and gammarids), and the Amur sleeper Perccottus glenii (Dybowski, 1877), coming from Eastern Asia (Grabowska et al. 2010).",
+          "pdf_pages": [
+            4
+          ]
+        },
+        {
+          "id": "K5",
+          "part": "O",
+          "pages": [
+            400
+          ],
+          "section": "Materials and methods, Substrata",
+          "quote": "We used the following substrata in the experiments: 1. Living zebra mussels [...] 2. Empty zebra mussel shells [...] 3. Stones [...] 4. Macrophytes (clasping-leaf pondweed Potamogeton perfoliatus L.) [...] 5. Sand",
+          "pdf_pages": [
+            4
+          ]
+        },
+        {
+          "id": "K6",
+          "part": "O",
+          "pages": [
+            401
+          ],
+          "section": "Experimental set-up",
+          "quote": "Each tank contained a single fish and a PVC half-pipe as a shelter. Before each trial, we divided the tank into two sectors with a removable glass partition and put a single dish filled with one of the above-mentioned substrata into the central part of one of the tank sectors. The fish, shelter and aerator were located in the other sector (Fig. 1). After that we fed the fish with frozen chironomids to standardize their hunger level. Food remnants were removed from the tank after feeding. After 24 h, we put ten gammarids from one of the selected species into the part of the tank containing the substratum. The partition was not watertight on its edges, so the gammarids could sense the predator odours but could not move to the fish sector. One hour later, when the gammarids had taken their positions within the tank, we removed the glass partition, so that the fish gained free access to its prey. We removed the dish with substratum and counted gammarids that had survived 24 h later. [...] In preliminary tests, we determined that the fish could easily consume more than ten gammarids in 24 h; therefore, the satiation of the predators certainly did not affect gammarid survival in our experiment.",
+          "see_also": [
+            "Fig. 1"
+          ],
+          "pdf_pages": [
+            5
+          ]
+        },
+        {
+          "id": "K7",
+          "part": "O",
+          "pages": [
+            402
+          ],
+          "section": "Experimental set-up",
+          "quote": "We used ten individuals of each fish species. Each individual was consecutively exposed to each gammarid species × substratum type combination (altogether 15 trials with a single fish). The sequence of applying these combinations varied randomly among the fish.",
+          "pdf_pages": [
+            6
+          ]
+        },
+        {
+          "id": "K8",
+          "part": "O",
+          "pages": [
+            402
+          ],
+          "section": "Data analysis",
+          "quote": "Log-transformed counts of gammarids consumed by particular fish individuals constituted a dependent variable.",
+          "pdf_pages": [
+            6
+          ]
+        },
+        {
+          "id": "K9",
+          "part": "E",
+          "pages": [
+            402
+          ],
+          "section": "Results, first paragraph",
+          "quote": "The fish consumed 57 % of all D. villosus individuals, 82 % of P. robustoides individuals and almost all G. fossarum specimens (98 %). A significant gammarid species × substratum type interaction (Table 1) indicated that the studied substrata provided various gammarid species with different levels of protection (Fig. 2). D. villosus survived best among living zebra mussels (only 37 % of consumed individuals), whereas sand was the least secure for this species (77 % of killed individuals). No significant differences among the substrata were found for the other gammarid species (Table 1).",
+          "pdf_pages": [
+            6
+          ]
+        },
+        {
+          "id": "K10",
+          "part": "E",
+          "pages": [
+            404
+          ],
+          "section": "Discussion",
+          "quote": "Interestingly, empty shells, often regarded to be as good an anti-predator refugium for macroinvertebrates as living mussel beds, did not increase its survival compared to other potential shelters: stones and plants. Thus, the gammarids must have been protected by aggregations of mussels attached to the substratum and one another.",
+          "pdf_pages": [
+            8
+          ]
+        },
+        {
+          "id": "K11",
+          "part": "E",
+          "pages": [
+            406
+          ],
+          "section": "Discussion, last paragraph",
+          "quote": "This suggests that zebra mussels can affect positively other alien species, particularly those originating from their native Ponto-Caspian region, and contribute to their invasion success, which would support the invasional meltdown hypothesis (Ricciardi 2001). Though this might be true in the case of the above-mentioned species, several local organisms, without a long common evolutionary history with dreissenids, such as an American gammarid, Gammarus fasciatus (Kestrup and Ricciardi 2009), a mayfly Hexagenia sp. (DeVanna et al. 2011) and a snail Physella heterostropha (Stewart et al. 1999), also show active preferences for living mussels and/or their shells. Nevertheless, in our study a native species turned out to be less efficient in utilizing mussel habitats and surviving predation compared to its Ponto-Caspian congener. Thus, zebra mussels can play an important role in supporting the spread of alien Dikerogammarus species, which are particularly well adapted to utilize all the benefits offered by mussels in newly invaded areas.",
+          "pdf_pages": [
+            10
+          ]
+        },
+        {
+          "id": "KT1",
+          "part": "E",
+          "pages": [
+            403
+          ],
+          "section": "Table 1",
+          "pdf_pages": [
+            7
+          ],
+          "table": {
+            "Gammarid species x Substratum": {
+              "F": 5.48,
+              "P": "0.001"
+            },
+            "Fish species": {
+              "F": 0.01,
+              "P": "0.939"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "beggel-2016",
+      "short": "Beggel et al. 2016",
+      "authors": [
+        "Beggel S",
+        "Brandner J",
+        "Cerwenka AF",
+        "Geist J"
+      ],
+      "year": 2016,
+      "title": "Synergistic impacts by an invasive amphipod and an invasive fish explain native gammarid extinction",
+      "journal": "BMC Ecology",
+      "volume": "16",
+      "pages": "32",
+      "doi": "10.1186/s12898-016-0088-6",
+      "url": "https://doi.org/10.1186/s12898-016-0088-6",
+      "species": [
+        {
+          "name": "Neogobius melanostomus",
+          "common": "round goby",
+          "origin": "non-native",
+          "role": "predator"
+        },
+        {
+          "name": "Dikerogammarus villosus",
+          "origin": "non-native",
+          "role": "prey"
+        },
+        {
+          "name": "Gammarus pulex",
+          "origin": "native",
+          "role": "prey"
+        }
+      ],
+      "H": {
+        "definition": {
+          "text": "Synergistic effects of multiple invasive species can accelerate biodiversity loss; \"invasional meltdown\" has been proposed for such interaction on an ecosystem scale.",
+          "sources": [
+            "B1"
+          ]
+        },
+        "tested": {
+          "text": "N. melanostomus prefers native amphipods, and D. villosus increases the relative predation risk of G. pulex.",
+          "sources": [
+            "B2"
+          ]
+        }
+      },
+      "O": {
+        "predictors": [
+          {
+            "text": "Species composition: 40 amphipods of one species, or 20 of each species",
+            "sources": [
+              "B5"
+            ]
+          },
+          {
+            "text": "Substratum: pebbles present or absent",
+            "sources": [
+              "B4"
+            ]
+          }
+        ],
+        "response": {
+          "text": "Percentage of each amphipod species consumed by the fish in 3 h",
+          "sources": [
+            "B6",
+            "B8"
+          ]
+        },
+        "design": {
+          "text": "Trials with a goby, plus control trials without a predator",
+          "sources": [
+            "B6",
+            "B7"
+          ]
+        }
+      },
+      "C": {
+        "setting": {
+          "text": "Laboratory aquaria",
+          "sources": [
+            "B4"
+          ]
+        },
+        "organisms": {
+          "text": "Native amphipods collected from the Moosach River, Germany, and naive to the other test species",
+          "sources": [
+            "B3"
+          ]
+        },
+        "duration": {
+          "text": "3 h per trial, after 1 h of settling",
+          "sources": [
+            "B6"
+          ]
+        }
+      },
+      "E": {
+        "results": [
+          {
+            "measure": "Consumed",
+            "species": "Gammarus pulex",
+            "condition": "single species, substratum present",
+            "sd": 12.8,
+            "value": 8.6,
+            "unit": "%",
+            "source": "B8"
+          },
+          {
+            "measure": "Consumed",
+            "species": "Gammarus pulex",
+            "condition": "with D. villosus, substratum present",
+            "sd": 18.2,
+            "value": 27.3,
+            "unit": "%",
+            "source": "B8"
+          },
+          {
+            "measure": "Consumed",
+            "species": "Gammarus pulex",
+            "condition": "single species, substratum absent",
+            "sd": 14.7,
+            "value": 37,
+            "unit": "%",
+            "source": "B8"
+          },
+          {
+            "measure": "Consumed",
+            "species": "Gammarus pulex",
+            "condition": "with D. villosus, substratum absent",
+            "sd": 24.9,
+            "value": 58.2,
+            "unit": "%",
+            "source": "B8"
+          },
+          {
+            "measure": "Consumed",
+            "species": "Dikerogammarus villosus",
+            "condition": "with G. pulex, substratum present",
+            "sd": 7.6,
+            "value": 6.8,
+            "unit": "%",
+            "source": "B9"
+          }
+        ],
+        "findings": [
+          {
+            "text": "With substratum, the difference between single and mixed trials was significant.",
+            "sources": [
+              "B8"
+            ]
+          },
+          {
+            "text": "Without substratum, no statistically significant difference was found between single and mixed trials.",
+            "sources": [
+              "B8"
+            ]
+          },
+          {
+            "text": "Without a predator, mortality remained on average below 2%.",
+            "sources": [
+              "B7"
+            ]
+          }
+        ],
+        "authors_conclusion": {
+          "quote": "The results of this study are thus in line with processes described as “invasional meltdown” on the scale of ecosystems.",
+          "source": "B11"
+        }
+      },
+      "hi_knowledge_coding": {
+        "sheet_row": 207,
+        "coded_evidence": "Supported",
+        "type_of_interaction": "A = B",
+        "effect_description": "exotic species preferentialy preferred native prey which competes with another invader. Native prey was more susceptible to predation in the presence of competing invasive",
+        "ecological_level": "Individual",
+        "outcome_of_interaction": "Impact",
+        "habitat": "Freshwater",
+        "evidence_type": "QuantitativeS",
+        "study_design": "Experimental",
+        "realism": "Lab"
+      },
+      "passages": [
+        {
+          "id": "B1",
+          "part": "H",
+          "pages": [
+            2
+          ],
+          "section": "Background",
+          "quote": "Since synergistic effects of multiple invasive species can potentially accelerate biodiversity loss and may enforce further homogenization of biological communities, the term “invasional meltdown” has been proposed for such interaction on an ecosystem scale [30]. However, to our knowledge, no study systematically analysed mechanisms and potential sympatric impact of N. melanostomus and D. villosus on indigenous amphipods in experimental trials, to validate species interaction in native species displacement processes.",
+          "pdf_pages": [
+            2
+          ]
+        },
+        {
+          "id": "B2",
+          "part": "H",
+          "pages": [
+            2
+          ],
+          "section": "Background, last paragraphs",
+          "quote": "The main goals of the present study were (i) to estimate predation preference of N. melanostomus towards one of the respective amphipod species, (ii) to determine potential interaction between invasive D. villosus and native G. pulex, and (iii) to test how potential interactions affect predation by N. melanostomus, as synergistic impact in native species displacement. We hypothesized that (i) there is a feeding preference in N. melanostomus towards indigenous amphipod species explaining their massive declines in nature, and that (ii) D. villosus can increase the relative predation risk of G. pulex by interference competition and a more effective predator avoidance due to the sympatric origin with N. melanostomus.",
+          "pdf_pages": [
+            2
+          ]
+        },
+        {
+          "id": "B3",
+          "part": "C",
+          "pages": [
+            2,
+            3
+          ],
+          "section": "Methods, Test species",
+          "quote": "Since no G. pulex were found in the main channel of the Danube River in recent years, we collected them from a small headwater tributary of the Danube River system, the Moosach River (Freising, Germany: [...]). Accordingly, the native amphipods were completely “naïve” to the other test species.",
+          "pdf_pages": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "B4",
+          "part": "O",
+          "pages": [
+            3
+          ],
+          "section": "Methods, Test conditions",
+          "quote": "The test setup consisted of 14 aquaria (40 × 25 × 25 cm) [...] Each aquarium was filled with 1.5 L of pebbles (16–32 mm) as substratum (“substratum present”) or kept without substratum (“substratum absent”) and equipped with a clay tube providing shelter for the goby (open side facing back wall).",
+          "pdf_pages": [
+            3
+          ]
+        },
+        {
+          "id": "B5",
+          "part": "O",
+          "pages": [
+            3
+          ],
+          "section": "Methods, Predation experiments",
+          "quote": "Experimental trials were conducted in absence and in presence of substratum. [...] Aquaria were stocked with 40 individuals of the same amphipod species (single species trial) or 20 each from both species (mixed species trial).",
+          "pdf_pages": [
+            3
+          ]
+        },
+        {
+          "id": "B6",
+          "part": "O",
+          "pages": [
+            4
+          ],
+          "section": "Methods, Predation experiments",
+          "quote": "Gobies were not fed 24 h prior to the experiments. Amphipods transferred to the test aquaria were allowed to settle and shelter for 1 h before fish were added. Test duration of each trial was 3 h.",
+          "pdf_pages": [
+            4
+          ]
+        },
+        {
+          "id": "B7",
+          "part": "O",
+          "pages": [
+            5
+          ],
+          "section": "Results, Amphipod mortality without predator",
+          "quote": "Control trials without predator presence revealed similar mortalities in both G. pulex and D. villosus which remained on average below 2 % (Table 2A).",
+          "pdf_pages": [
+            5
+          ]
+        },
+        {
+          "id": "B8",
+          "part": "E",
+          "pages": [
+            6
+          ],
+          "section": "Results, Gammarus pulex",
+          "quote": "Separate examination of the datasets with and without substratum showed that, without substratum, no statistically significant difference was evident between single and mixed trials (Fig. 2). Neogobius melanostomus consumed 37 ± 14.7 (mean ± SD) and 58.2 ± 24.9 % of G. pulex, respectively. In contrast, a significant difference could be observed in the presence of substratum between single and mixed species trials (F(1, 69) = 22.05, p < 0.001). Gobies consumed 8.6 ± 12.8 (mean ± SD) percent of G. pulex in single trials and 27.3 ± 18.2 percent of G. pulex when held together with D. villosus.",
+          "see_also": [
+            "Fig. 2 (p. 7)"
+          ],
+          "pdf_pages": [
+            6
+          ]
+        },
+        {
+          "id": "B9",
+          "part": "E",
+          "pages": [
+            8
+          ],
+          "section": "Results, mixed species trials",
+          "quote": "With substratum, there was a significant higher predation on G. pulex (percent consumed: median 27.5, mean 27.3, SD 18.2) compared to D. villosus (percent consumed: median 5, mean 6.8, SD 7.6), F(1,21) = 35.24, p < 0.001, and the difference was large (effect size 0.63).",
+          "pdf_pages": [
+            8
+          ]
+        },
+        {
+          "id": "B10",
+          "part": "E",
+          "pages": [
+            9
+          ],
+          "section": "Discussion",
+          "quote": "According to van Riel et al. [38], the presence of D. villosus can lead to an increased number of G. pulex swimming freely in the water column, indicating interference competition. Analogously, we observed a threefold higher predation of N. melanostomus on G. pulex in the presence of D. villosus when shelter was available compared to a single exposure of G. pulex.",
+          "pdf_pages": [
+            9
+          ]
+        },
+        {
+          "id": "B11",
+          "part": "E",
+          "pages": [
+            11
+          ],
+          "section": "Discussion and Conclusions",
+          "quote": "Consequently, this study provides evidence that a synergistic impact of invasive species with distinct foraging strategies can be greater than the independent effects of the single species. On an ecosystem scale such added effects can pose an important factor in the context of an “invasional meltdown” scenario as defined by Simberloff and Von Holle [30]. Such an invasional meltdown supposedly still seems to occur in the upper Danube River to date [8]. [...] The results of this study are thus in line with processes described as “invasional meltdown” on the scale of ecosystems.",
+          "pdf_pages": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wundrow-2012",
+      "short": "Wundrow et al. 2012",
+      "authors": [
+        "Wundrow EJ",
+        "Carrillo J",
+        "Gabler CA",
+        "Horn KC",
+        "Siemann E"
+      ],
+      "year": 2012,
+      "title": "Facilitation and Competition among Invasive Plants: A Field Experiment with Alligatorweed and Water Hyacinth",
+      "journal": "PLoS ONE",
+      "volume": "7(10)",
+      "pages": "e48444",
+      "doi": "10.1371/journal.pone.0048444",
+      "url": "https://doi.org/10.1371/journal.pone.0048444",
+      "species": [
+        {
+          "name": "Alternanthera philoxeroides",
+          "common": "alligatorweed",
+          "origin": "non-native",
+          "role": "rooted plant"
+        },
+        {
+          "name": "Eichhornia crassipes",
+          "common": "water hyacinth",
+          "origin": "non-native",
+          "role": "floating plant"
+        },
+        {
+          "name": "Pistia stratiotes",
+          "common": "water lettuce",
+          "origin": "non-native",
+          "role": "floating plant"
+        }
+      ],
+      "H": {
+        "definition": {
+          "text": "Positive interactions between invasive species whose net effect leads to an accelerating replacement of native communities; distinguished from simple and mutual facilitation.",
+          "sources": [
+            "W1"
+          ]
+        },
+        "tested": {
+          "text": "Alligatorweed may facilitate water hyacinth and water lettuce by anchoring the floating plants.",
+          "sources": [
+            "W2"
+          ]
+        }
+      },
+      "O": {
+        "predictors": [
+          {
+            "text": "Rooted invasive plants: alligatorweed removed or control",
+            "sources": [
+              "W4"
+            ]
+          },
+          {
+            "text": "Floating invasive plants: water hyacinth and water lettuce removed or control",
+            "sources": [
+              "W4"
+            ]
+          }
+        ],
+        "response": {
+          "text": "Establishment and growth of the invasive plants, with effect sizes as Cohen’s d",
+          "sources": [
+            "W5"
+          ]
+        },
+        "design": {
+          "text": "Sixteen shoreline plots, completely randomized factorial design",
+          "sources": [
+            "W4"
+          ]
+        }
+      },
+      "C": {
+        "setting": {
+          "text": "Field experiment in the upper tidal region of Armand Bayou, Pasadena, Texas",
+          "sources": [
+            "W3"
+          ]
+        },
+        "organisms": {
+          "text": "Exotic rooted and floating aquatic plants",
+          "sources": [
+            "W4"
+          ]
+        },
+        "duration": {
+          "text": "Eight weeks, from September 2007",
+          "sources": [
+            "W4"
+          ]
+        }
+      },
+      "E": {
+        "results": [
+          {
+            "measure": "Effect size",
+            "effect_of": "alligatorweed",
+            "effect_on": "water hyacinth",
+            "condition": "establishment",
+            "value": -2.7,
+            "unit": "Cohen's d",
+            "source": "W6"
+          },
+          {
+            "measure": "Effect size",
+            "effect_of": "alligatorweed",
+            "effect_on": "water hyacinth",
+            "condition": "patch growth",
+            "value": 3.76,
+            "unit": "Cohen's d",
+            "source": "W6"
+          },
+          {
+            "measure": "Effect size",
+            "effect_of": "water hyacinth and water lettuce",
+            "effect_on": "alligatorweed",
+            "condition": "establishment",
+            "value": 0.64,
+            "unit": "Cohen's d",
+            "source": "W7"
+          },
+          {
+            "measure": "Effect size",
+            "effect_of": "water hyacinth and water lettuce",
+            "effect_on": "alligatorweed",
+            "condition": "patch growth",
+            "value": -2.53,
+            "unit": "Cohen's d",
+            "source": "W7"
+          }
+        ],
+        "findings": [
+          {
+            "text": "Alligatorweed lowered water hyacinth establishment but increased its patch growth.",
+            "sources": [
+              "W6"
+            ]
+          },
+          {
+            "text": "Alligatorweed establishment did not depend on the floating plants, but its patch growth was significantly lower when water hyacinth was present.",
+            "sources": [
+              "W7"
+            ]
+          },
+          {
+            "text": "Mutual, strong facilitation was not found.",
+            "sources": [
+              "W8"
+            ]
+          }
+        ],
+        "authors_conclusion": {
+          "quote": "This implies simple facilitation and competition, respectively, between the invasive plant species that is not suggestive of an invasional meltdown [27].",
+          "source": "W9"
+        }
+      },
+      "hi_knowledge_coding": {
+        "sheet_row": 119,
+        "coded_evidence": "Undecided",
+        "type_of_interaction": "A = B",
+        "effect_description": "one non native decreased cover of another but enhanced growth",
+        "ecological_level": "Individual/Population",
+        "outcome_of_interaction": "Survival, Growth and or Reproduction/Abundance and or Density",
+        "habitat": "Freshwater",
+        "evidence_type": "QuantitativeS",
+        "study_design": "Experimental",
+        "realism": "Field"
+      },
+      "passages": [
+        {
+          "id": "W1",
+          "part": "H",
+          "pages": [
+            1,
+            2
+          ],
+          "section": "Introduction",
+          "quote": "Three types of facilitation among non-native species have now been described: simple facilitation, mutual facilitation, and invasional meltdown [20,27]. The two weaker types of facilitation are: simple facilitation, in which one species aids the invasion of other species, resulting in an overall increase in the net invasion; and mutual facilitation, in which multiple invasive species reciprocally aid each other. These types of facilitation are population processes and are not referred to as a meltdown until they become community level processes. An invasional meltdown is defined by positive interactions between invasive species in which the net effect of interactions leads to an accelerating replacement of native communities by an increasing rate of establishment of invasive species after an initial population of an exotic species is established [27].",
+          "pdf_pages": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "W2",
+          "part": "H",
+          "pages": [
+            2
+          ],
+          "section": "Introduction, Focal Species",
+          "quote": "Alligatorweed may facilitate water hyacinth and water lettuce invasion (simple facilitation) when the floating plants are driven by wind or currents into alligatorweed mats where they become entangled. In this mechanism, alligatorweed acts as an anchor for the floating plants and creates a nucleus of invasion.",
+          "pdf_pages": [
+            2
+          ]
+        },
+        {
+          "id": "W3",
+          "part": "C",
+          "pages": [
+            2
+          ],
+          "section": "Methods, Study Site",
+          "quote": "We conducted this experiment in the upper tidal region of Armand Bayou in Pasadena, TX, which empties into Clear Lake, which in turn drains to Galveston Bay.",
+          "pdf_pages": [
+            2
+          ]
+        },
+        {
+          "id": "W4",
+          "part": "O",
+          "pages": [
+            2,
+            3
+          ],
+          "section": "Methods, Initial Setup",
+          "quote": "In September 2007, we established sixteen plots that consisted of three meters of shoreline and the aquatic vegetation in the area defined by two parallel lines perpendicular to the average shoreline angle at the plot edges out into open water. [...] We assigned each of the sixteen plots to two treatments in a completely randomized, factorial design. The first treatment was for presence of exotic rooted aquatic plants (alligatorweed removal or control), and the second treatment was for presence of exotic floating aquatic plants (water hyacinth and water lettuce removal or control). [...] This removal procedure occurred six times in order to maintain the treatments throughout the course of the experiment over eight weeks.",
+          "pdf_pages": [
+            2,
+            3
+          ]
+        },
+        {
+          "id": "W5",
+          "part": "O",
+          "pages": [
+            3
+          ],
+          "section": "Methods, Data Collection; Analysis of Data",
+          "quote": "Our design allowed us to collect data on the growth of hyacinth and water lettuce and the establishment of alligatorweed in alligatorweed removal plots, as well as growth of alligatorweed and establishment of water hyacinth and water lettuce in hyacinth and lettuce removal plots. [...] We calculated effect sizes using Cohen’s d, to determine the net effect (facilitative or antagonistic) of the focal species removal on both establishment and average abundance of hyacinth.",
+          "pdf_pages": [
+            3
+          ]
+        },
+        {
+          "id": "W6",
+          "part": "E",
+          "pages": [
+            3
+          ],
+          "section": "Results, Water Hyacinth",
+          "quote": "Establishment of water hyacinth was lower in plots with alligatorweed (Table 1, Fig. 1A, 2A) but the growth of water hyacinth patches was greater in plots where alligatorweed was present than in plots where alligatorweed had been removed (Table 1, Fig. 1B, 2B). The magnitude of the negative effect of alligatorweed presence on hyacinth establishment (Cohen’s d = −2.70) was not as large as its positive effect on hyacinth patch growth (Cohen’s d = +3.76).",
+          "see_also": [
+            "Fig. 2 (p. 5)"
+          ],
+          "pdf_pages": [
+            3
+          ]
+        },
+        {
+          "id": "W7",
+          "part": "E",
+          "pages": [
+            3,
+            4
+          ],
+          "section": "Results, Alligatorweed",
+          "quote": "Establishment of alligatorweed did not depend on water hyacinth and water lettuce presence (Table 1, Fig. 1C, 2A) but the growth of alligatorweed patches was significantly lower when water hyacinth was present (Table 1, Fig. 1D, 2B). [...] The weak relationship between hyacinth and lettuce presence and alligatorweed establishment (Cohen’s d = +0.64) was not nearly as large as the negative effect of hyacinth and lettuce on patch growth (Cohen’s d = −2.53).",
+          "see_also": [
+            "Fig. 2 (p. 5)"
+          ],
+          "pdf_pages": [
+            3,
+            4
+          ]
+        },
+        {
+          "id": "W8",
+          "part": "E",
+          "pages": [
+            5
+          ],
+          "section": "Discussion, first paragraph",
+          "quote": "However, we did not find mutual, strong facilitation consistent with invasional meltdown [20].",
+          "pdf_pages": [
+            5
+          ]
+        },
+        {
+          "id": "W9",
+          "part": "E",
+          "pages": [
+            7
+          ],
+          "section": "Discussion, last paragraph",
+          "quote": "In this study, we found that alligatorweed limits the establishment of water hyacinth but increases its population growth once established and that water hyacinth limits the growth of alligatorweed. This implies simple facilitation and competition, respectively, between the invasive plant species that is not suggestive of an invasional meltdown [27].",
+          "pdf_pages": [
+            7
+          ]
+        },
+        {
+          "id": "W10",
+          "part": "E",
+          "pages": [
+            7
+          ],
+          "section": "Discussion",
+          "quote": "However, our ability to tell functional group effects from idiosyncratic species effects is limited because we do not have replication within functional groups.",
+          "pdf_pages": [
+            7
+          ]
+        }
+      ]
+    }
+  ]
+}

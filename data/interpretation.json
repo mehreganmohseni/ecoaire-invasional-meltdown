@@ -1,0 +1,128 @@
+{
+  "note": "This section is my own interpretation, based on comparing the three studies. It is not taken from the papers. Use the page buttons to open the passages behind each point.",
+  "types": {
+    "meaning": "The studies make different claims under the same hypothesis name.",
+    "measurement": "The studies use different variables, units or time spans to observe an effect.",
+    "context": "The ecological or experimental conditions differ and affect what can be concluded."
+  },
+  "differences": [
+    {
+      "id": "D1",
+      "type": "meaning",
+      "title": "Benefit to an invader or harm to a native species",
+      "studies": [
+        "kobak-2014",
+        "beggel-2016"
+      ],
+      "difference": "Kobak et al. test whether an invasive amphipod benefits from an invasive mussel. Beggel et al. test whether a native amphipod suffers more when two invaders are present.",
+      "reason": "Both studies count amphipods eaten by fish, but the counts answer different questions. A similar measure does not imply the same claim.",
+      "sources": [
+        "K2",
+        "K8",
+        "B2",
+        "B8"
+      ]
+    },
+    {
+      "id": "D2",
+      "type": "meaning",
+      "title": "One-way help or mutual help",
+      "studies": [
+        "kobak-2014",
+        "wundrow-2012"
+      ],
+      "difference": "The experiment of Kobak et al. tests help in one direction, from mussels to amphipods. Wundrow et al. test effects in both directions and look for mutual, strong facilitation.",
+      "reason": "Help in one direction would count as simple facilitation in the terms of Wundrow et al., not as invasional meltdown. The two studies therefore set different requirements for the hypothesis.",
+      "sources": [
+        "K2",
+        "K6",
+        "W1",
+        "W8"
+      ]
+    },
+    {
+      "id": "D3",
+      "type": "meaning",
+      "title": "The role of the native species",
+      "studies": [
+        "kobak-2014",
+        "beggel-2016"
+      ],
+      "difference": "In Kobak et al., the native amphipod is a comparison that shows whether mussel shelter also helps species without a shared history with mussels. In Beggel et al., the loss of the native amphipod is itself the outcome of interest.",
+      "reason": "High losses of the native species mean different things in the two studies: a reference point in one, and the effect under study in the other.",
+      "sources": [
+        "K2",
+        "K9",
+        "B2",
+        "B8"
+      ]
+    },
+    {
+      "id": "D4",
+      "type": "measurement",
+      "title": "Counts after 24 hours or percentages after 3 hours",
+      "studies": [
+        "kobak-2014",
+        "beggel-2016"
+      ],
+      "difference": "Kobak et al. offered ten amphipods per trial and analysed the number consumed after 24 hours. Beggel et al. offered 40 amphipods per trial and reported the percentage of each species consumed after 3 hours.",
+      "reason": "Both measure losses to fish predation. The unit, the number of prey and the duration differ, so the percentages should not be compared directly.",
+      "sources": [
+        "K6",
+        "K8",
+        "B5",
+        "B6",
+        "B8"
+      ]
+    },
+    {
+      "id": "D5",
+      "type": "measurement",
+      "title": "Establishment and growth point in opposite directions",
+      "studies": [
+        "wundrow-2012"
+      ],
+      "difference": "In Wundrow et al., alligatorweed reduced the establishment of water hyacinth (d = -2.70) but increased the growth of its patches (d = +3.76).",
+      "reason": "A study that measured only establishment would have seen a negative effect, and one that measured only growth would have seen a positive effect. The choice of measure can change the answer.",
+      "sources": [
+        "W5",
+        "W6"
+      ]
+    },
+    {
+      "id": "D6",
+      "type": "context",
+      "title": "The effects depend on conditions",
+      "studies": [
+        "kobak-2014",
+        "beggel-2016"
+      ],
+      "difference": "In Kobak et al., substratum had a significant effect only for D. villosus and not for the other two amphipods. In Beggel et al., the difference between single and mixed trials was significant only when substratum was present.",
+      "reason": "Neither result is a general effect of invaders on each other or on native species. Each holds for a particular species or a particular habitat condition.",
+      "sources": [
+        "K9",
+        "B8"
+      ]
+    }
+  ],
+  "main_message": {
+    "id": "M1",
+    "title": "The answer depends on the definition",
+    "studies": [
+      "kobak-2014",
+      "beggel-2016",
+      "wundrow-2012"
+    ],
+    "text": "The three studies do not simply disagree about invasional meltdown. They test different parts of it: one-way help between invaders, combined harm to a native species, and mutual help between invaders.",
+    "example": "In Wundrow et al., one plant had a net positive effect on the other, but the effect was not mutual, so the authors did not see it as meltdown. Under a definition that only asks whether one invader helps another, the same data would point in a different direction.",
+    "sources": [
+      "K11",
+      "B11",
+      "W1",
+      "W6",
+      "W7",
+      "W8",
+      "W9"
+    ]
+  }
+}
